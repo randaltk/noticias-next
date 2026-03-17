@@ -17,7 +17,7 @@ export default function FeaturedGrid({ noticias }: FeaturedGridProps) {
     >
       <Grid container spacing={2}>
         {noticias.slice(0, 4).map((n) => (
-          <Grid item xs={12} sm={6} md={3} key={n.slug}>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }} key={n.slug}>
             <NewsCard
               slug={n.slug}
               title={n.title}

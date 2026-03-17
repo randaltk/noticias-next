@@ -17,21 +17,21 @@ export default function ReviewSection({ noticias }: ReviewSectionProps) {
     <Box component="section" aria-label="Review" sx={{ mb: 4 }}>
       <SectionTitle title="Review" />
       <Grid container spacing={2}>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Grid container spacing={2}>
             {first && (
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <ReviewCard noticia={first} size="large" />
               </Grid>
             )}
             {second && (
-              <Grid item xs={12}>
+              <Grid size={12}>
                 <ReviewCard noticia={second} size="large" />
               </Grid>
             )}
           </Grid>
         </Grid>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
             {rest.map((n) => (
               <ReviewCard key={n.slug} noticia={n} size="small" />

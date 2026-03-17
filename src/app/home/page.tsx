@@ -53,7 +53,7 @@ export default function HomePage() {
 
         {/* Linha: Destaque secundário + Ao vivo */}
         <Grid container spacing={3} sx={{ mb: 4 }}>
-          <Grid item xs={12} md={7}>
+          <Grid size={{ xs: 12, md: 7 }}>
             {mainRowNoticia && (
               <Box
                 component="article"
@@ -94,7 +94,7 @@ export default function HomePage() {
               </Box>
             )}
           </Grid>
-          <Grid item xs={12} md={5}>
+          <Grid size={{ xs: 12, md: 5 }}>
             <LiveSection />
           </Grid>
         </Grid>

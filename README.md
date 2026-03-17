@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portal de Notícias
 
-## Getting Started
+Projeto de conclusão do curso **Next.js Intermediário** — página de notícias com App Router, MUI e boas práticas (SEO, a11y, performance).
 
-First, run the development server:
+## Tecnologias
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Next.js 16** (App Router)
+- **React 19**
+- **TypeScript**
+- **MUI (Material UI)** — componentes e estilização
+- **Material Icons**
+
+## Estrutura do projeto
+
+```
+src/
+├── app/                    # App Router
+│   ├── layout.tsx          # Layout raiz (Header + Footer)
+│   ├── template.tsx
+│   ├── loading.tsx         # Estado de carregamento
+│   ├── error.tsx           # Tratamento de erro
+│   ├── not-found.tsx       # 404
+│   ├── page.tsx            # Redireciona para /home
+│   ├── home/
+│   ├── noticias/
+│   │   └── [slug]/         # Rota dinâmica
+│   ├── faq/
+│   └── contatos/
+├── components/             # Componentes reutilizáveis
+│   ├── Header.tsx
+│   ├── Footer.tsx
+│   ├── Breadcrumbs.tsx
+│   ├── NewsCard.tsx
+│   └── ContactForm.tsx
+├── theme/                  # MUI theme
+└── data/                   # Dados mock (notícias)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rotas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Rota | Descrição |
+|------|-----------|
+| `/` | Redireciona para `/home` |
+| `/home` | Lista de notícias em destaque |
+| `/noticias` | Lista de todas as notícias |
+| `/noticias/[slug]` | Página da notícia (dinâmica) |
+| `/faq` | Perguntas frequentes (accordion) |
+| `/contatos` | Formulário de contato |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Como rodar
 
-## Learn More
+```bash
+# Instalar dependências (se ainda não fez)
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# Desenvolvimento
+npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Build de produção
+npm run build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Rodar em produção
+npm start
+```
 
-## Deploy on Vercel
+Acesse [http://localhost:3000](http://localhost:3000). A raiz (`/`) redireciona para `/home`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Padrão de commits
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `feat:` — nova funcionalidade  
+- `fix:` — correção de bug  
+- `chore:` — tarefas de build, config, etc.
+
+## Próximos passos (desafio)
+
+- [ ] Validação do formulário de contato com **Zod**
+- [ ] **Lazy loading** e **Skeleton** nas listagens
+- [ ] **SEO**: meta tags por página, Open Graph
+- [ ] **Testes**: Jest + React Testing Library (cobertura mínima 80%)
+- [ ] Consumo de API real de notícias
+- [ ] Paginação ou infinite scroll
+- [ ] Filtro por categoria
+- [ ] Dark mode
+- [ ] Deploy (Vercel)
+
+## Licença
+
+Uso educacional — curso Next.js Intermediário.

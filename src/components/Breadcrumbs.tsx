@@ -29,7 +29,6 @@ export default function Breadcrumbs({ items }: BreadcrumbsProps) {
             <Link key={item.href} href={item.href}>
               <MuiLink
                 component="span"
-                underline="hover"
                 color="inherit"
                 sx={{ "&:focus-visible": { outline: "2px solid" } }}
               >

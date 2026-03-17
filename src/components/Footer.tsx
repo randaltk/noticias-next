@@ -44,7 +44,6 @@ export default function Footer() {
                 <MuiLink
                   component="span"
                   color="inherit"
-                  underline="hover"
                   variant="body2"
                   sx={{ "&:focus-visible": { outline: "2px solid" } }}
                 >

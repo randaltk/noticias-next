@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Box, Grid, Typography } from "@mui/material";
+import Image from "next/image";
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import NewsCard from "@/components/NewsCard";
@@ -70,6 +71,15 @@ export default function HomePage() {
                   href={`/noticias/${mainRowNoticia.slug}`}
                   style={{ textDecoration: "none", color: "inherit", display: "block" }}
                 >
+                  <Box sx={{ position: "relative", height: 220, bgcolor: "grey.200" }}>
+                    <Image
+                      src={mainRowNoticia.imageUrl}
+                      alt={mainRowNoticia.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      style={{ objectFit: "cover" }}
+                    />
+                  </Box>
                   <Box sx={{ p: 2 }}>
                     <Typography
                       variant="caption"
